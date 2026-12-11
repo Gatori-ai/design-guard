@@ -1,0 +1,199 @@
+{
+  "note": "The same rules as design-rules.md, in the form the check reads. kind 'check' is found mechanically in the markup and styles. kind 'look' takes a person's eye and is listed in every report as a question.",
+  "rules": [
+    {
+      "id": "default-font",
+      "kind": "check",
+      "name": "The default font",
+      "fix": "Choose one display font with some character for headlines and one plain, readable font for body text. Take them from brand.md when it names any.",
+      "share": 0.5,
+      "fonts": ["inter", "roboto", "open sans", "lato", "poppins", "montserrat", "source sans pro", "source sans 3", "nunito", "arial", "helvetica", "helvetica neue", "segoe ui", "system-ui", "-apple-system", "blinkmacsystemfont", "ui-sans-serif", "sans-serif", "serif", "times new roman", "times"]
+    },
+    {
+      "id": "stock-gradient",
+      "kind": "check",
+      "name": "The purple-to-blue gradient",
+      "fix": "Use the person's own colors. Let one color cover most of the page, add one sharp accent, and keep the rest near neutral. A flat color beats a gradient nobody chose.",
+      "hueFrom": 235,
+      "hueTo": 300,
+      "partnerFrom": 195,
+      "partnerTo": 345,
+      "solids": ["#6366f1", "#4f46e5", "#8b5cf6", "#7c3aed", "#667eea", "#764ba2", "#a855f7", "#9333ea"]
+    },
+    {
+      "id": "gradient-text",
+      "kind": "check",
+      "name": "Gradient headline text",
+      "fix": "Set the headline in one solid color with strong contrast. Let the size and the font carry it."
+    },
+    {
+      "id": "emoji-icons",
+      "kind": "check",
+      "name": "Emoji as icons",
+      "fix": "Remove the emoji. Use a number, a short label, a drawn icon from one set, a photo, or nothing. The heading does the work."
+    },
+    {
+      "id": "all-centered",
+      "kind": "check",
+      "name": "Everything centered",
+      "fix": "Line the text up on a left edge and keep it there down the page. Center one thing at most, such as a closing line.",
+      "share": 0.7,
+      "min": 6
+    },
+    {
+      "id": "three-cards",
+      "kind": "check",
+      "name": "Three identical cards",
+      "fix": "Break the row. Use a numbered list down the page, two uneven columns, or one large item with two small ones. Give the most important item more room."
+    },
+    {
+      "id": "soft-round",
+      "kind": "check",
+      "name": "Rounded corners and soft shadows on everything",
+      "fix": "Decide once: sharp or rounded. Apply it to the few elements that need it. Keep a shadow for something that sits above the page, such as a menu, and separate the rest with a line or a change of background.",
+      "radius": 10,
+      "blur": 8,
+      "min": 4,
+      "share": 0.5
+    },
+    {
+      "id": "glass-panels",
+      "kind": "check",
+      "name": "Glass blur panels",
+      "fix": "Give the panel a solid background from the palette, or remove the panel and let the text sit on the page."
+    },
+    {
+      "id": "hero-phrases",
+      "kind": "check",
+      "name": "Stock hero phrases",
+      "fix": "Say what happens, for whom, in plain words with a number or a name in it. \"Six weeks of breath practice for people who cannot switch off\" beats any phrase that fits every business.",
+      "phrases": [
+        { "pattern": "unlock (your|the|a|new)", "where": "headline" },
+        { "pattern": "transform(ing)? your", "where": "headline" },
+        { "pattern": "elevate your", "where": "headline" },
+        { "pattern": "to the next level", "where": "headline" },
+        { "pattern": "supercharge", "where": "headline" },
+        { "pattern": "revolutioni[sz]e", "where": "headline" },
+        { "pattern": "unleash", "where": "headline" },
+        { "pattern": "empower(ing|s)? (you|your)", "where": "headline" },
+        { "pattern": "your journey (starts|begins)", "where": "headline" },
+        { "pattern": "(start|begin) your journey", "where": "headline" },
+        { "pattern": "discover the power of", "where": "headline" },
+        { "pattern": "^welcome to ", "where": "headline" },
+        { "pattern": "^where [a-z]+( [a-z]+)? meets? ", "where": "headline" },
+        { "pattern": "seamless(ly)?", "where": "headline" },
+        { "pattern": "game.chang", "where": "headline" },
+        { "pattern": "ready to (get started|take the next step|transform)", "where": "headline" },
+        { "pattern": "join (over |more than )?[0-9][0-9,.]*\\s?(k|m)?\\+", "where": "anywhere" },
+        { "pattern": "trusted by (thousands|hundreds|millions|[0-9][0-9,.]*\\s?(k|m)?\\+)", "where": "anywhere" }
+      ]
+    },
+    {
+      "id": "hover-grow",
+      "kind": "check",
+      "name": "The hover grow",
+      "fix": "Change the border, the color or the underline on hover. Leave the size alone."
+    },
+    {
+      "id": "small-text",
+      "kind": "check",
+      "name": "Small body text",
+      "fix": "Set body text to 16 pixels or larger. 17 to 20 reads well on most pages.",
+      "floor": 15.5,
+      "share": 0.5,
+      "min": 3
+    },
+    {
+      "id": "faint-text",
+      "kind": "check",
+      "name": "Faint text",
+      "fix": "Darken the text on a light background, or lighten it on a dark one, until body text reaches 4.5 to 1 against what is behind it. Large headlines need 3 to 1.",
+      "body": 4.5,
+      "large": 3
+    },
+    {
+      "id": "label-stack",
+      "kind": "check",
+      "name": "A small label above every headline",
+      "fix": "Delete the labels. A headline that needs a label above it needs rewriting.",
+      "min": 2
+    },
+    {
+      "id": "long-bullets",
+      "kind": "check",
+      "name": "The long bullet list",
+      "fix": "Keep the three points that matter and cut the rest, or write the list as a short paragraph.",
+      "min": 6
+    },
+    {
+      "id": "stand-in-proof",
+      "kind": "check",
+      "name": "Stand-in proof",
+      "fix": "Replace every stand-in with the true thing: a quote a named person gave, a photo of the person or the work, the number from the records. Where none exists yet, leave the section out.",
+      "imageHosts": ["via.placeholder.com", "placehold.co", "placeholder.com", "placekitten.com", "picsum.photos", "dummyimage.com", "source.unsplash.com", "i.pravatar.cc", "pravatar.cc", "ui-avatars.com", "randomuser.me", "loremflickr.com"],
+      "names": "\\b(john|jane) (doe|smith)\\b|\\byour name here\\b|\\bcompany name\\b",
+      "filler": "lorem ipsum|dolor sit amet"
+    },
+    {
+      "id": "dead-links",
+      "kind": "check",
+      "name": "Buttons that go nowhere",
+      "fix": "Point each link at its page, its section or its booking address. A button with no destination yet comes off the page.",
+      "hrefs": ["#", "", "javascript:void(0)", "javascript:void(0);", "javascript:;"]
+    },
+    {
+      "id": "stock-order",
+      "kind": "look",
+      "name": "The stock section order",
+      "ask": "Does the page run hero, features, testimonials, pricing, questions, closing button, in that order? Reorder it so each section answers the doubt the one before it raised, and put the proof next to the claim it supports."
+    },
+    {
+      "id": "no-lead-color",
+      "kind": "look",
+      "name": "No color in charge",
+      "ask": "Squint at the page. Does one color clearly cover most of it, with one accent you notice? If several colors share the page evenly, or all of them are medium and muted, pick the one in charge."
+    },
+    {
+      "id": "echo-subhead",
+      "kind": "look",
+      "name": "A subhead that repeats the headline",
+      "ask": "Read the headline, then the line under it. Does the second line add a fact (who it is for, how long, what it costs, what happens next)? If it says the headline again in other words, replace it."
+    },
+    {
+      "id": "closing-band",
+      "kind": "look",
+      "name": "The colored band at the bottom",
+      "ask": "Does the page end with a full-width block of color holding one centered headline and one button? Give the close a reason: the date, the price, what happens after the click."
+    },
+    {
+      "id": "motion",
+      "kind": "look",
+      "name": "Everything moves, or nothing does",
+      "ask": "Load the page and watch. The first screen should arrive in order (headline, then the line under it, then the button) and then hold still. Sections that all fade up the same way, loops that never stop and bouncing buttons come out."
+    },
+    {
+      "id": "filler",
+      "kind": "look",
+      "name": "Words around the point",
+      "ask": "In each section, cover each piece of text with a hand. If nothing is lost, delete it. Counters, corner tags, scroll hints and captions that repeat the picture go first. A section holds a headline, one supporting line, the action and one visual."
+    },
+    {
+      "id": "first-screen",
+      "kind": "look",
+      "name": "A first screen that hides the offer",
+      "ask": "Show the first screen to someone for three seconds. Can they say who it is for, what it is, and what happens when they act? Is there one main action on the page?"
+    },
+    {
+      "id": "phone",
+      "kind": "look",
+      "name": "Never opened on a phone",
+      "ask": "Open the page at phone width (about 390 pixels). Nothing scrolls sideways, text is readable without zooming, and every button is large enough for a thumb."
+    },
+    {
+      "id": "invented-proof",
+      "kind": "look",
+      "name": "Proof nobody gave you",
+      "ask": "Check every number, quote, client name and result on the page against what the person told you or can show. Anything invented comes off the page."
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- design-guard demo: the "before" page. It is written to show the habits the check names.
+     Maya Okafor is a made-up breathwork coach. anti-ai-lint: off -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Okafor Breathwork | Transform Your Life</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #6b7280;
+    background: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+  .logo { font-weight: 700; font-size: 18px; color: #111827; }
+  .nav-links a { color: #6b7280; text-decoration: none; margin-left: 28px; font-size: 14px; }
+
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 110px 24px 130px;
+    color: #ffffff;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    margin-bottom: 26px;
+  }
+  .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .hero p { font-size: 18px; color: rgba(255, 255, 255, 0.7); max-width: 620px; margin: 0 auto 34px; }
+  .btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #764ba2;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+  .btn:hover { transform: scale(1.05); }
+  .btn-ghost { background: transparent; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: none; margin-left: 12px; }
+  .glass {
+    max-width: 560px;
+    margin: 60px auto 0;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    font-size: 15px;
+  }
+
+  section { padding: 90px 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #8b5cf6; margin-bottom: 10px; }
+  h2 { font-size: 36px; font-weight: 700; color: #111827; margin-bottom: 14px; }
+  .gradient-text {
+    background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { max-width: 560px; margin: 0 auto 50px; color: #9ca3af; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 36px 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+  }
+  .card:hover { transform: translateY(-6px) scale(1.02); }
+  .icon { font-size: 40px; margin-bottom: 16px; }
+  .card h3 { font-size: 20px; color: #111827; margin-bottom: 10px; }
+  .card p { color: #9ca3af; }
+
+  .benefits { background: #f9fafb; }
+  .benefits ul { list-style: none; display: inline-block; text-align: center; }
+  .benefits li { padding: 8px 0; font-size: 15px; }
+
+  .quote {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  }
+  .stars { font-size: 18px; margin-bottom: 12px; }
+  .quote .who { margin-top: 14px; font-weight: 600; color: #111827; }
+
+  .cta {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 90px 24px;
+  }
+  .cta h2 { color: #ffffff; }
+  .cta p { color: rgba(255, 255, 255, 0.7); margin-bottom: 30px; }
+  footer { padding: 30px; font-size: 13px; color: #d1d5db; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">&#127807; Maya Okafor</div>
+  <div class="nav-links">
+    <a href="#">About</a>
+    <a href="#">Programs</a>
+    <a href="#">Testimonials</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">&#10024; Now enrolling for spring</div>
+  <h1>Unlock Your Inner Calm</h1>
+  <p>Transform your life with the power of breath. Elevate your mind, body and spirit on a journey to your best self.</p>
+  <a href="#" class="btn">Get Started Today</a>
+  <a href="#" class="btn btn-ghost">Learn More</a>
+  <div class="glass">&#11088; Join 10,000+ people who have discovered a calmer way to live</div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">Why breathwork</div>
+    <h2>Where Science Meets <span class="gradient-text">Serenity</span></h2>
+    <p class="sub">Discover a holistic approach designed to help you feel calmer, sleep better and live more fully every single day.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">&#129496;</div>
+        <h3>Reduce Stress</h3>
+        <p>Learn proven techniques that help you find calm and balance in your busy everyday life.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128564;</div>
+        <h3>Sleep Better</h3>
+        <p>Experience deeper and more restful sleep with simple practices you can use each night.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128640;</div>
+        <h3>Boost Energy</h3>
+        <p>Feel more energized and focused with powerful breathing methods that fit your schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container">
+    <div class="eyebrow">What you get</div>
+    <h2>Everything You Need to Thrive</h2>
+    <p class="sub">A complete program built to support you at every step of the way.</p>
+    <ul>
+      <li>&#9989; Six weeks of guided lessons</li>
+      <li>&#9989; Weekly live group sessions</li>
+      <li>&#9989; Downloadable practice guides</li>
+      <li>&#9989; A supportive private community</li>
+      <li>&#9989; Lifetime access to all materials</li>
+      <li>&#9989; Bonus meditation library</li>
+      <li>&#9989; Certificate of completion</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">Testimonials</div>
+    <h2>Loved by Our Community</h2>
+    <p class="sub">See what people are saying about their experience.</p>
+    <div class="cards">
+      <div class="quote">
+        <div class="stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>This program completely changed my life. I feel so much calmer and happier now.</p>
+        <div class="who">Sarah M.</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>Amazing experience from start to finish. I would recommend it to absolutely anyone.</p>
+        <div class="who">John D.</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>I never knew breathing could make such a big difference. Truly a wonderful course.</p>
+        <div class="who">Emily R.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Ready to Transform Your Life?</h2>
+  <p>Start your journey today and take the first step toward a calmer you.</p>
+  <a href="#" class="btn">Get Started Today</a>
+</div>
+
+<footer>&copy; 2026 Maya Okafor Breathwork. All rights reserved. Demo page: Maya Okafor is a made-up coach.</footer>
+
+</body>
+</html>

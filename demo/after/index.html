@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- design-guard demo: the "after" page. The same offer as demo/before, redone from Maya's own
+     colors and words. Maya Okafor is a made-up breathwork coach. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steady: six weeks of breath practice with Maya Okafor</title>
+<style>
+  :root {
+    --sand: #F4EEE4; --sand-deep: #EADFCB; --teal: #1F3B3A; --teal-soft: #4A6160;
+    --sage: #8FA58A; --sage-light: #C3D1BD; --ember: #C2643D;
+    --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --text: 'Avenir Next', Avenir, 'Gill Sans', 'Trebuchet MS', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--text);
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--teal);
+    background: radial-gradient(1100px 620px at 88% -8%, #EADFCB 0%, #F4EEE4 62%);
+    background-color: #F4EEE4;
+  }
+  a { color: var(--teal); text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: var(--teal); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 30px 0 0; }
+  .hero > *, .why > *, .join > * { min-width: 0; }
+  .name { font-family: var(--display); font-size: 24px; text-decoration: none; }
+  .name em { color: var(--teal-soft); font-size: 18px; }
+  header nav a { margin-left: 30px; font-size: 17px; }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: clamp(44px, 5.6vw, 78px); }
+  h1 em { color: var(--ember); }
+  h2 { font-size: clamp(32px, 3.4vw, 46px); }
+  h3 { font-size: 26px; line-height: 1.2; }
+
+  .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 60px; align-items: end; padding: 84px 0 96px; }
+  .hero .lead { font-size: 22px; max-width: 30em; margin: 28px 0 36px; }
+  .go {
+    display: inline-block; background: var(--teal); color: var(--sand);
+    padding: 16px 30px; border-radius: 2px; text-decoration: none; font-size: 19px;
+    border: 2px solid var(--teal); transition: background-color .2s ease, color .2s ease;
+  }
+  .go:hover { background: transparent; color: var(--teal); }
+  .hero .also { margin-left: 26px; font-size: 18px; }
+  figure { margin: 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { font-family: var(--display); font-style: italic; font-size: 21px; color: var(--teal-soft); margin-top: 10px; }
+  .curve { stroke-dasharray: 640; stroke-dashoffset: 640; animation: draw 2.4s ease-out .5s forwards; }
+
+  .why { display: grid; grid-template-columns: 4fr 8fr; gap: 60px; padding: 84px 0; border-top: 1px solid var(--sage); }
+  .why p { margin: 0 0 22px; max-width: 34em; }
+  blockquote { margin: 40px 0 0; padding: 0 0 0 28px; border-left: 3px solid var(--ember); font-family: var(--display); font-size: 28px; line-height: 1.3; max-width: 24em; }
+  blockquote footer { font-family: var(--text); font-size: 17px; color: var(--teal-soft); margin-top: 14px; }
+
+  .weeks { background: var(--teal); color: var(--sand); padding: 90px 0 96px; }
+  .weeks h2 { max-width: 14em; }
+  .weeks ol { list-style: none; margin: 54px 0 0; padding: 0; counter-reset: week; }
+  .weeks li { counter-increment: week; display: grid; grid-template-columns: 110px 4fr 6fr; gap: 30px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--teal-soft); }
+  .weeks li::before { content: counter(week); font-family: var(--display); font-size: 54px; line-height: 1; color: var(--sage); }
+  .weeks li p { margin: 0; color: var(--sage-light); }
+  .weeks li:first-child h3 { font-size: 34px; }
+  .weeks li:first-child p { color: var(--sand); font-size: 21px; }
+
+  .join { display: grid; grid-template-columns: 5fr 7fr; gap: 60px; padding: 96px 0 70px; }
+  .join dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; row-gap: 14px; font-size: 20px; }
+  .join dt { color: var(--teal-soft); }
+  .join dd { margin: 0; }
+  .join .price { font-family: var(--display); font-size: 40px; line-height: 1; }
+  .join .go { margin-top: 34px; }
+  .smaller { border-top: 1px solid var(--sage); padding: 34px 0 60px; max-width: 40em; font-size: 18px; }
+  .foot { border-top: 1px solid var(--sage); padding: 22px 0 40px; font-size: 16px; color: var(--teal-soft); }
+
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s ease-out forwards; }
+  .rise.r2 { animation-delay: .18s; }
+  .rise.r3 { animation-delay: .36s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; transform: none; animation: none; }
+    .curve { stroke-dashoffset: 0; animation: none; }
+    .dot { display: none; }
+  }
+  @media (max-width: 800px) {
+    .wrap { padding: 0 22px; }
+    .hero, .why, .join { grid-template-columns: 1fr; gap: 36px; }
+    .hero { padding: 48px 0 60px; }
+    header nav a { margin-left: 16px; }
+    .hero .also { display: block; margin: 20px 0 0; }
+    .weeks li { grid-template-columns: 54px 1fr; }
+    .weeks li p { grid-column: 2; }
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="wrap">
+  <header>
+    <a class="name" href="#top">Maya Okafor <em>breathwork</em></a>
+    <nav>
+      <a href="#weeks">The six weeks</a>
+      <a href="#join">Dates and price</a>
+      <a href="#challenge">Free challenge</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 class="rise"><em>Steady.</em> Six weeks of breath practice for people who cannot switch off.</h1>
+      <p class="lead rise r2">Ten minutes a day, one live call a week on Zoom. The next group starts Monday, March 1, and holds 24 people.</p>
+      <p class="rise r3"><a class="go" href="#join">Save a place for March 1</a><a class="also" href="#weeks">See what each week covers</a></p>
+    </div>
+    <figure class="rise r2">
+      <svg viewBox="0 0 480 300" role="img" aria-label="A line that rises for four counts and falls for eight: the long exhale.">
+        <line x1="30" y1="244" x2="450" y2="244" stroke="#8FA58A" stroke-width="1.5"/>
+        <g stroke="#8FA58A" stroke-width="1.5">
+          <line x1="30" y1="238" x2="30" y2="250"/><line x1="65" y1="240" x2="65" y2="248"/><line x1="100" y1="240" x2="100" y2="248"/><line x1="135" y1="240" x2="135" y2="248"/>
+          <line x1="170" y1="238" x2="170" y2="250"/><line x1="205" y1="240" x2="205" y2="248"/><line x1="240" y1="240" x2="240" y2="248"/><line x1="275" y1="240" x2="275" y2="248"/>
+          <line x1="310" y1="240" x2="310" y2="248"/><line x1="345" y1="240" x2="345" y2="248"/><line x1="380" y1="240" x2="380" y2="248"/><line x1="415" y1="240" x2="415" y2="248"/>
+          <line x1="450" y1="238" x2="450" y2="250"/>
+        </g>
+        <path id="breath" class="curve" d="M30 230 C 84 230, 118 64, 170 64 C 262 64, 338 230, 450 230" fill="none" stroke="#1F3B3A" stroke-width="3.5" stroke-linecap="round"/>
+        <circle class="dot" r="9" fill="#C2643D">
+          <animateMotion dur="12s" begin="3s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.39;1" keyTimes="0;0.3333;1">
+            <mpath href="#breath"/>
+          </animateMotion>
+        </circle>
+        <text x="30" y="278" font-size="17" fill="#4A6160" font-family="Avenir Next, Avenir, Gill Sans, sans-serif">in, four counts</text>
+        <text x="450" y="278" font-size="17" fill="#4A6160" text-anchor="end" font-family="Avenir Next, Avenir, Gill Sans, sans-serif">out, eight counts</text>
+      </svg>
+      <figcaption>Week one, in one picture. Breathe with the dot.</figcaption>
+    </figure>
+  </section>
+
+  <section class="why">
+    <h2>Why &ldquo;just relax&rdquo; never worked</h2>
+    <div>
+      <p>Telling a wound-up body to relax is like telling it to fall asleep. The harder you try, the more awake you get.</p>
+      <p>A slow breath out is something you can do on purpose. Your nervous system reads a long exhale as the sign that the danger has passed, and it starts to stand down within a minute or two. Steady teaches you that one move first, then five more, at ten minutes a day.</p>
+      <p>I teach it to founders, parents, nurses and people coming out of burnout. Capable people whose minds keep running after the day ends.</p>
+      <blockquote>
+        By week three I was asleep before I finished counting the exhale. I had been awake at 2 a.m. most nights for two years.
+        <footer>Priya Nair, night-shift nurse, autumn group</footer>
+      </blockquote>
+    </div>
+  </section>
+</div>
+
+<section class="weeks" id="weeks">
+  <div class="wrap">
+    <h2>One practice a week. You keep the ones that work for you.</h2>
+    <ol>
+      <li><h3>The long exhale</h3><p>In for four, out for eight, for ten minutes a day. Most people feel the drop in the first week. Everything after this builds on it.</p></li>
+      <li><h3>The physiological sigh</h3><p>Two short breaths in, one long breath out. The fastest way I know to slow your heart in the middle of a meeting.</p></li>
+      <li><h3>Box breathing</h3><p>Four in, hold four, four out, hold four. For the days you need to be sharp and calm at once.</p></li>
+      <li><h3>Before a hard conversation</h3><p>A ninety-second routine for the walk to the room.</p></li>
+      <li><h3>Sleep</h3><p>A practice for 2 a.m., lying down, lights off, with nothing to count on a screen.</p></li>
+      <li><h3>Your own ten minutes</h3><p>You pick the three practices you will keep, and we fit them to your week.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="join" id="join">
+    <h2>The next group starts Monday, March 1.</h2>
+    <div>
+      <dl>
+        <dt>Runs</dt><dd>March 1 to April 11, six weeks</dd>
+        <dt>Each day</dt><dd>A ten-minute recorded practice</dd>
+        <dt>Each week</dt><dd>One hour live on Zoom, Thursdays at 7 p.m. Eastern. Recordings stay up.</dd>
+        <dt>Group size</dt><dd>24 people, so I can answer everyone</dd>
+        <dt>Price</dt><dd><span class="price">$240</span></dd>
+      </dl>
+      <a class="go" href="mailto:hello@mayaokafor.example?subject=A%20place%20in%20Steady%2C%20March%201">Save a place for March 1</a>
+    </div>
+  </section>
+
+  <p class="smaller" id="challenge">Want to start smaller? The free five-day breath challenge is five short emails with one practice each. <a href="mailto:hello@mayaokafor.example?subject=The%20five-day%20breath%20challenge">Send me day one</a>. I also talk through each of these practices on my weekly podcast, <i>Come Back to Your Breath</i>.</p>
+
+  <p class="foot">Demo page for Design Guard. Maya Okafor is a made-up breathwork coach, and so are her course, her dates and her student.</p>
+</div>
+
+</body>
+</html>

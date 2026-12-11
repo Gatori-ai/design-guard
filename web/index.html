@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Guard</title>
+<link rel="stylesheet" href="/ink.css">
+<style>
+  main, footer { max-width: 1320px; }
+  .say { font-size: 21px; color: var(--ink); border-left: 2px solid var(--red); padding: 2px 0 2px 16px; margin: 14px 0; }
+  .intro { display: grid; grid-template-columns: 5fr 7fr; gap: 34px; align-items: start; }
+  .intro h2 { font-size: 30px; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 8px; }
+  .side h2 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .side h2 a { font-size: 16px; font-weight: 400; margin-left: auto; }
+  .count { font: 700 12px/1 var(--mono); letter-spacing: .12em; padding: 6px 7px; border: 2px solid currentColor; border-radius: 3px; color: var(--red); }
+  .count.clean { color: #3f7a4a; }
+  .frame { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 1500px; border: 0; transform-origin: 0 0; }
+  .found { list-style: none; margin: 18px 0 0; padding: 0; }
+  .found li { border-top: 1px solid var(--line); padding: 12px 0 12px; }
+  .found b { color: var(--ink); font-weight: 600; font-size: 20px; }
+  .found .at { font: 13px/1 var(--mono); color: var(--muted); margin-left: 8px; }
+  .found p { margin: 2px 0 0; font-size: 17px; }
+  .found .do { color: var(--ink); }
+  .found .do::before { content: "Do this: "; color: var(--red); }
+  .none { margin: 18px 0 0; font-size: 18px; }
+  .look { margin-top: 34px; }
+  .look ol { margin: 10px 0 0; padding: 0 0 0 22px; columns: 2; column-gap: 40px; font-size: 17px; }
+  .look li { break-inside: avoid; margin-bottom: 12px; }
+  .look li::marker { color: var(--red); }
+  .look b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 900px) { .intro, .sides { grid-template-columns: 1fr; } .look ol { columns: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img class="mark" src="/assets/gatori-enso.png" alt="">
+    <a class="name" href="/">Design Guard<i>.</i></a>
+  </div>
+
+  <section class="card intro">
+    <div>
+      <h2>Check a page</h2>
+      <p class="hint">The check names each habit that marks a page as AI-made, with the line it sits on and what to do in its place.</p>
+    </div>
+    <div>
+      <p style="margin:0">In your AI assistant, say:</p>
+      <p class="say">Check my page: &hellip;</p>
+      <p class="hint">Give it a file, a folder or a web address. Your page shows up here before and after, and the list under After gets shorter as your assistant fixes it.</p>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="hint" id="title" style="margin:-10px 0 18px"></p>
+
+  <div class="sides">
+    <section class="side">
+      <h2>Before <span class="count" id="before-count"></span> <a id="before-open" target="_blank" rel="noopener">Open the page</a></h2>
+      <div class="frame" id="before-frame"><iframe id="before-view" title="The page before" sandbox="allow-scripts"></iframe></div>
+      <div id="before-found"></div>
+    </section>
+    <section class="side">
+      <h2>After <span class="count" id="after-count"></span> <a id="after-open" target="_blank" rel="noopener">Open the page</a></h2>
+      <div class="frame" id="after-frame"><iframe id="after-view" title="The page after" sandbox="allow-scripts"></iframe></div>
+      <div id="after-found"></div>
+    </section>
+  </div>
+
+  <section class="look">
+    <h2>Look yourself</h2>
+    <p class="hint">The check reads the page's code. These take a pair of eyes, so open the after page and answer each one.</p>
+    <ol id="look"></ol>
+  </section>
+</main>
+<footer>
+  <img class="mark" src="/assets/gatori-enso.png" alt="">
+  <span>Brought to you by <a href="https://gatori.ai">Gatori.ai</a></span>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var current = new URLSearchParams(location.search).get('page') || '', lastPages = '', lastReport = '', shown = { before: '', after: '' };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fit() {
+    ['before', 'after'].forEach(function (k) {
+      var box = $(k + '-frame'), s = box.clientWidth / 1280;
+      $(k + '-view').style.transform = 'scale(' + s + ')';
+      box.style.height = Math.round(1500 * s) + 'px';
+    });
+  }
+  function side(k, name, data) {
+    var count = $(k + '-count'), found = $(k + '-found'), view = $(k + '-view'), open = $(k + '-open');
+    if (!data) {
+      count.hidden = true; open.hidden = true; $(k + '-frame').hidden = true;
+      found.innerHTML = '<p class="none">No ' + k + ' copy yet.</p>';
+      return;
+    }
+    var src = '/view/' + encodeURIComponent(name) + '/' + k + '/' + data.entry.split('/').map(encodeURIComponent).join('/');
+    var key = src + JSON.stringify(data.pages);
+    count.hidden = false; open.hidden = false; $(k + '-frame').hidden = false;
+    count.textContent = data.fixes ? data.fixes + ' TO FIX' : 'CLEAN';
+    count.className = 'count' + (data.fixes ? '' : ' clean');
+    open.href = src;
+    if (shown[k] !== key) { shown[k] = key; view.src = src; }
+    var many = data.pages.length > 1, html = '';
+    data.pages.forEach(function (p) {
+      p.findings.forEach(function (f) {
+        var at = [many ? p.file : '', f.file || '', f.line ? 'line ' + f.line : ''].filter(Boolean).join(', ');
+        html += '<li><b>' + esc(f.name) + '</b>' + (at ? '<span class="at">' + esc(at) + '</span>' : '') + '<p>' + esc(f.detail) + '</p><p class="do">' + esc(f.fix) + '</p></li>';
+      });
+      p.notes.forEach(function (n) { html += '<li><p>' + esc(n) + '</p></li>'; });
+    });
+    found.innerHTML = html ? '<ul class="found">' + html + '</ul>' : '<p class="none">The check found none of the habits it can see. The list below is what is left.</p>';
+  }
+  function loadReport() {
+    if (!current) return;
+    fetch('/api/report?name=' + encodeURIComponent(current), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var key = JSON.stringify(j); if (key === lastReport) return; lastReport = key;
+      if (j.error) return;
+      $('title').textContent = j.kind === 'demo' ? j.title + '. The same offer, before and after the fixes.' : 'Your page "' + j.name + '". The before copy stays as it arrived; fixes go into the after copy.';
+      side('before', j.name, j.before); side('after', j.name, j.after);
+      $('look').innerHTML = j.look.map(function (l) { return '<li><b>' + esc(l.name) + '.</b> ' + esc(l.ask) + '</li>'; }).join('');
+      fit();
+    }).catch(function () {});
+  }
+  function loadPages() {
+    fetch('/api/pages', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var key = JSON.stringify(j.pages);
+      if (key !== lastPages) {
+        var fresh = lastPages && j.pages.filter(function (p) { return lastPages.indexOf('"' + p.name + '"') < 0; })[0];
+        lastPages = key;
+        var names = j.pages.map(function (p) { return p.name; });
+        if (fresh) current = fresh.name;
+        else if (names.indexOf(current) < 0) current = (j.pages.filter(function (p) { return p.kind === 'page'; })[0] || j.pages[0]).name;
+        $('tabs').innerHTML = j.pages.map(function (p) { return '<button role="tab" data-name="' + esc(p.name) + '" aria-selected="' + (p.name === current) + '">' + (p.kind === 'demo' ? 'The sample' : esc(p.name)) + '</button>'; }).join('');
+        lastReport = '';
+      }
+      loadReport();
+    }).catch(function () {});
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    current = b.dataset.name; lastPages = ''; lastReport = ''; loadPages();
+  });
+  window.addEventListener('resize', fit);
+  loadPages(); setInterval(loadPages, 3000);
+})();
+</script>
+</body>
+</html>

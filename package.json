@@ -1,0 +1,14 @@
+{
+  "name": "design-guard",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "The design rules your AI assistant reads before it designs anything, and a check that names each AI-looking habit in a finished page.",
+  "type": "module",
+  "bin": { "guard": "bin/guard.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/guard.mjs serve --open",
+    "test": "node --test"
+  }
+}
