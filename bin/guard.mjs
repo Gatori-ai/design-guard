@@ -78,7 +78,7 @@ try {
       const rel = (d) => path.relative(REPO, d) || d;
       console.log(`Kept as "${p.name}".\n  ${rel(p.before)}  the page as it arrived. Leave it alone.\n  ${rel(p.after)}  the copy to fix.`);
       for (const s of p.skipped) console.log(`  note  ${s} was not copied (it is missing, or it sits outside the page's folder).`);
-      console.log(`Next: node bin/guard.mjs check ${p.name}`);
+      console.log(`Next: node bin/guard.mjs check ${p.name}/before`);
       break;
     }
     case 'serve': {
